@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-paper text-ink font-sans antialiased; }
+:focus-visible { outline: 3px solid #FF3D81; outline-offset: 3px; }
+@keyframes pop { from { transform: translateY(8px) scale(.98); opacity: 0 } to { transform: none; opacity: 1 } }
+.pop { animation: pop .25s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+
+/* Animations : toutes désactivées si l'utilisateur a réduit les animations */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @keyframes hero-in { from { opacity: 0; filter: blur(8px); transform: translateY(6px) } to { opacity: 1; filter: blur(0); transform: none } }
+  @keyframes hero-zoom { from { transform: scale(1.18) } to { transform: scale(1) } }
+  .hero-in { animation: hero-in .9s ease-out both; }
+  .hero-bg { animation: hero-zoom 2.6s cubic-bezier(.2,.7,.2,1) both; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal[data-in="1"] { opacity: 1; transform: none; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lift { transition: transform .2s ease, box-shadow .2s ease; }
+  .lift:hover { transform: translateY(-4px); box-shadow: 6px 6px 0 #1A1242; }
+}
